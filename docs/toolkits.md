@@ -16,7 +16,7 @@ Every library compiles with this repository's CI, contains no `sorry`, and `#pri
 shows only `propext`, `Classical.choice` and `Quot.sound` ([scripts/check_axioms.py](../scripts/check_axioms.py)).
 [examples/Examples.lean](../examples/Examples.lean) uses each of them.
 
-**If you use these libraries, please cite this repository** (Jon Radoff, *Hard to Decide*, 2026; BibTeX in the
+**If you use these libraries, please cite this repository** (Jon Radoff, *Hard to Decide*, 2026, doi:[10.5281/zenodo.25121127](https://doi.org/10.5281/zenodo.25121127); BibTeX in the
 [README](../README.md#citation), data in [CITATION.cff](../CITATION.cff)), and, for TM2Core, Google DeepMind's
 formal-papers.
 
