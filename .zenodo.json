@@ -1,0 +1,80 @@
+{
+  "title": "Hard to Decide: machine-checked NP-completeness proofs for three graph problems from MathOverflow",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Radoff, Jon",
+      "affiliation": "Metavert LLC"
+    }
+  ],
+  "description": "<p>Lean 4 proofs, accepted by the Lean kernel with only the standard axioms (propext, Classical.choice, Quot.sound), that three decision problems about graphs, posed on MathOverflow and listed as open on Left to Solve, are NP-complete: deciding whether a graph has two cycles whose lengths differ by one (MathOverflow 314508); deciding whether the edges of a cubic graph can be partitioned into triples whose orders sum to at most a given bound (MathOverflow 43679); and recognising cycle permutation graphs, the connected cubic graphs whose vertices split into two induced cycles of equal length (MathOverflow 156324, through a reduction by another Left to Solve contributor and the theorem of Bang-Jensen and Yeo on two arc-disjoint Hamiltonian cycles). NP-completeness is stated for multi-stack Turing machines (Mathlib's TM2) running in polynomial time, and hardness is proved for every language in NP, through Cook-Levin.</p><p>The record contains the formal statements and reduction, byte-identical to Left to Solve's; the proof files, byte-identical to the files accepted by Left to Solve's official checker (five of the six were submitted there on 8 December 2026 and merged on 11 and 12 December 2026); the readable development sources they were assembled from; reusable Lean toolkits: a backport of the polynomial-time layer of Google DeepMind's formal-papers (PaperLib: composition of polynomial-time machines, combinators, Karp reductions, Cook-Levin, 3-SAT to directed Hamiltonian cycle) to Lean v4.33.1 and Mathlib v4.33.1, a restriction of polynomial-time machines to finite stack alphabets, and reductions and gadgets (monotone not-all-equal 3-SAT, Bang-Jensen and Yeo's digraph in port-table form, a verifier for cycle permutation graphs, machines that write adjacency matrices); runnable examples; a Lake project with CI that rebuilds everything and audits the axioms; a write-up of each result with prior work and credit; and documentation: a usage guide, a library reference and worked examples.</p><p>Produced by an AI agent pipeline (Claude Code, with Gemini as reviewer) under the direction of Jon Radoff.</p>",
+  "license": "MIT",
+  "keywords": [
+    "computational complexity",
+    "NP-completeness",
+    "Cook-Levin theorem",
+    "Turing machines",
+    "polynomial time",
+    "Karp reductions",
+    "cubic graphs",
+    "cycle permutation graphs",
+    "Hamiltonian cycles",
+    "not-all-equal SAT",
+    "formal verification",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathoverflow.net/questions/314508",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/43679",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/156324",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://cs.stackexchange.com/a/99616",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/jgt.22713",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://lefttosolve.com/p/mo-314508",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://lefttosolve.com/p/mo-43679",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://lefttosolve.com/p/mo-156324",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/google-deepmind/formal-papers",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
+  ]
+}

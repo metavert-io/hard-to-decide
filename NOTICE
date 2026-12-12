@@ -1,0 +1,53 @@
+Hard to Decide
+https://github.com/metavert-io/hard-to-decide
+
+Copyright (c) 2026 Metavert LLC. The code, the Lean files and the documentation in this repository are licensed
+under the MIT License (LICENSE), apart from the third-party code below.
+
+Third-party code
+----------------
+1. Google DeepMind's formal-papers (PaperLib), https://github.com/google-deepmind/formal-papers, commit
+e40841e338ca701766205118b02a9f4339ceef94, licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+
+TM2Core/PolyTime.lean, TM2Core/Combinators.lean, TM2Core/Digraph.lean, TM2Core/ThreeSAT.lean,
+TM2Core/CookLevin/Tableau.lean, TM2Core/CookLevin/Correctness.lean, TM2Core/CookLevin/Reduction.lean and
+TM2Core/DirectedHamiltonian.lean are adapted from PaperLib modules named in each file's header. Changes: flattened
+from the module system; tree-shaken to the declarations needed here; comments removed, except PaperLib's docstrings
+of the main declarations and of structure fields (one of them reworded because the definition it named was not
+kept); a module docstring added to each file; private declarations made public (clashing names renamed with a
+_PL<n> suffix); attributes other than simp removed; ported from Lean v4.36.0 to Lean v4.33.1 and Mathlib v4.33.1,
+with four small proof fixes listed in docs/toolkits.md. The source file
+PaperLib/Computability/Complexity/PolynomialTime/Combinators.lean carries this notice:
+
+    Copyright (c) 2026 The PaperLib contributors. All rights reserved.
+    Released under Apache 2.0 license as described in the file LICENSE.
+
+The six files in proofs/ contain the same adapted code, with unused declarations removed; in proofs/mo_314508.lean
+and proofs/mo_43679.lean declared identifiers were also shortened, and in the latter blank lines and one column of
+indentation removed, to fit Left to Solve's 512 KiB limit. Each of these files states the attribution and the changes
+in its header; the adapted code in them stays under the Apache License, Version 2.0.
+
+Smaller pieces modelled on PaperLib, in files that are otherwise ours: the one-line combinator lemmas in
+Gadgets/Helpers.lean, Solutions/G43/TB.lean, Solutions/P156/TB.lean and Solutions/MO314508/M4.lean restate helper
+lemmas that PaperLib's complexity files define privately; the structures Inst and S3 in Gadgets/MonotoneNAE.lean,
+Solutions/G43/Tmpl.lean, Solutions/G43/Sat.lean, Solutions/P156/Ring.lean and Solutions/P156/S3.lean copy the fields
+and satisfaction predicates of PaperLib's MNAE3SATInstance and ThreeSATInstance; and the proof of sound_split in
+Solutions/MO314508/M2.lean follows PaperLib's directedToUndirectedHamiltonian_sound.
+
+2. Left to Solve, https://github.com/lefttosolve2/open-math-agents, licensed under the Apache License, Version 2.0
+(LICENSES/Apache-2.0.txt).
+
+OMAStatements/S_mo_314508.lean, OMAStatements/S_mo_43679.lean and OMAStatements/S_mo_156324.lean are the Left to
+Solve statements statements/mo-314508.lean, statements/mo-43679.lean and statements/mo-156324.lean, and
+OMAReductions/R_mo_156324_R1.lean is the Left to Solve reduction reductions/mo-156324.R1.lean, included unchanged
+(only their paths differ) so that the proofs build. They were written by other Left to Solve contributors: each
+statement credits its author in its header, and the reduction was contributed by the GitHub account UlteriorAI.
+TM2Core/Glue.lean, otherwise ours, restates the definitions PolyTime, encodePair, InNP and NPHard of the statements
+mo-314508 and mo-156324 (the same terms, so that the statements unfold to them). The NOTICE of that repository reads:
+
+    Left to Solve (https://lefttosolve.com)
+    Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+The proofs in proofs/ were written for this work. Five of them (all but proofs/mo_156324_R1_H4.lean) were submitted
+to Left to Solve on 8 December 2026 under the Apache License, Version 2.0, as that project requires, and merged
+there on 11 and 12 December 2026.

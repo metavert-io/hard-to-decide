@@ -1,0 +1,59 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib build cache
+        run: |
+          set -euo pipefail
+          # Downloads from GitHub and Azure fail now and then: retry before giving up.
+          for i in 1 2 3; do lake exe cache get && exit 0; echo "attempt $i failed"; sleep $((i * 30)); done
+          exit 1
+
+      - name: Build statements, reduction, toolkits, development sources and examples
+        run: |
+          set -euo pipefail
+          lake build OMAStatements OMAReductions TM2Core Gadgets Solutions Examples 2>&1 | tee build.log
+
+      - name: Build the submitted proofs, one at a time
+        run: |
+          set -euo pipefail
+          # Each file is a self-contained 40-500 KB proof; building them one by one keeps the memory use low.
+          for m in mo_314508 mo_43679 mo_156324_R1_H1 mo_156324_R1_H2 mo_156324_R1_H3 mo_156324_R1_H4; do
+            lake build "+$m" 2>&1 | tee -a build.log
+          done
+
+      - name: No sorry outside the statements
+        run: |
+          set -euo pipefail
+          # Each statement keeps exactly one `sorry`, the body of `main` (that is how a statement is
+          # written on Left to Solve). Nothing else may use one.
+          if grep -E "declaration uses .sorry." build.log | grep -v "OMAStatements/"; then
+            echo "a proof, the reduction, a toolkit or an example uses sorry"; exit 1
+          fi
+          echo "ok: the only sorry warnings are the statements' main"
+
+      - name: Print and check axioms
+        run: python3 scripts/check_axioms.py

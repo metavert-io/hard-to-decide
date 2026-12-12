@@ -1,0 +1,73 @@
+# Hard to Decide: machine-checked NP-completeness proofs for three graph problems, and the Lean toolkits built for them.
+#
+# Toolchain and Mathlib are those Left to Solve checks proofs against: Lean v4.33.1 and Mathlib
+# v4.33.1 (commit 0df444a360eaa60ab8c11dca51a86af692955474), the pin of google-deepmind/formal-conjectures
+# at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. lake-manifest.json locks every dependency.
+
+name = "hard_to_decide"
+keywords = ["math", "computational complexity", "NP-completeness", "Turing machines", "lean4", "mathlib"]
+defaultTargets = ["OMAStatements", "OMAReductions", "TM2Core", "Gadgets", "Solutions", "Proofs", "Examples"]
+
+# Lean's own defaults, written out. Left to Solve compiles a proof with `lake env lean`, which uses
+# them, and builds its statement and reduction libraries with the same two options.
+[leanOptions]
+autoImplicit = true
+relaxedAutoImplicit = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# Formal statements, with the module names the proofs import. Left to Solve's checker copies
+# statements/<id>.lean to OMAStatements/S_<id>.lean (every character other than a letter or a digit
+# becomes `_`); the files here are byte-identical to the ones on Left to Solve.
+[[lean_lib]]
+name = "OMAStatements"
+globs = ["OMAStatements.+"]
+
+# The reduction mo-156324.R1 (four steps, H1 to H4), copied the same way.
+[[lean_lib]]
+name = "OMAReductions"
+globs = ["OMAReductions.+"]
+
+# Core layer: polynomial-time Turing machines (Mathlib's TM2). A backport of Google DeepMind's
+# formal-papers (PaperLib) to this toolchain, Apache-2.0, plus our finite-alphabet restriction and
+# the bridge to the statements' NP conventions (MIT). Imports Mathlib only.
+[[lean_lib]]
+name = "TM2Core"
+globs = ["TM2Core.+"]
+
+# Reductions and gadgets: reusable NP-completeness pieces built on the core layer (monotone
+# not-all-equal 3-SAT, the Bang-Jensen and Yeo port table, polynomial-time helpers, a verifier and two
+# matrix-writing machines). No statement is imported.
+[[lean_lib]]
+name = "Gadgets"
+globs = ["Gadgets.+"]
+
+# Solutions: the development sources that the submitted single files were assembled from, one
+# folder per problem (MO314508 = mo-314508, G43 = mo-43679, P156 = mo-156324.R1).
+[[lean_lib]]
+name = "Solutions"
+srcDir = "Solutions"
+globs = ["MO314508.+", "G43.+", "P156.+"]
+
+# The submitted proofs, byte-identical to the files filed on Left to Solve (file names use `_` for
+# `-` and `.`). Each is one self-contained file that imports only its statement or reduction.
+[[lean_lib]]
+name = "Proofs"
+srcDir = "proofs"
+roots = [
+  "mo_314508",
+  "mo_43679",
+  "mo_156324_R1_H1",
+  "mo_156324_R1_H2",
+  "mo_156324_R1_H3",
+  "mo_156324_R1_H4"
+]
+
+# Runnable examples of the toolkits.
+[[lean_lib]]
+name = "Examples"
+srcDir = "examples"
+roots = ["Examples"]

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use these proofs or the toolkits in this repository, please cite it as below."
+type: software
+title: "Hard to Decide: machine-checked NP-completeness proofs for three graph problems from MathOverflow"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/metavert-io/hard-to-decide"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+    affiliation: "Metavert LLC"
+abstract: >-
+  Lean 4 proofs, accepted by the Lean kernel with only the standard axioms, that three decision problems about graphs,
+  posed on MathOverflow and listed as open on Left to Solve, are NP-complete: whether a graph has two cycles whose
+  lengths differ by one; whether the edges of a cubic graph can be partitioned into triples whose orders sum to at
+  most a given bound; and whether a graph is a cycle permutation graph, that is, a connected cubic graph whose
+  vertices split into two induced cycles of equal length. Includes reusable Lean toolkits: a backport of the
+  polynomial-time layer of Google DeepMind's formal-papers (Turing machines and their composition, combinators, Karp
+  reductions, Cook-Levin, 3-SAT to directed Hamiltonian cycle) to Lean v4.33.1 and Mathlib v4.33.1, a restriction of
+  polynomial-time machines to finite stack alphabets, and reductions and gadgets: monotone not-all-equal 3-SAT, the
+  two arc-disjoint Hamiltonian cycles problem of Bang-Jensen and Yeo in port-table form, a verifier for cycle
+  permutation graphs, and machines that write adjacency matrices.
+keywords:
+  - computational complexity
+  - NP-completeness
+  - Cook-Levin theorem
+  - Turing machines
+  - polynomial time
+  - Karp reductions
+  - graph theory
+  - cycles
+  - cubic graphs
+  - cycle permutation graphs
+  - Hamiltonian cycles
+  - not-all-equal SAT
+  - formal verification
+  - Lean 4
+  - Mathlib
