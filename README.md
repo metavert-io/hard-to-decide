@@ -9,6 +9,7 @@ runnable examples; a Lake project and CI that rebuild everything and audit the a
 
 [![build](https://github.com/metavert-io/hard-to-decide/actions/workflows/build.yml/badge.svg)](https://github.com/metavert-io/hard-to-decide/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25121127.svg)](https://doi.org/10.5281/zenodo.25121127)
 
 **Contents:** [Why it matters](#why-it-matters) · [Overview](#overview) ·
 [Install and quick start](#install-and-quick-start) · [Repository map](#repository-map) ·
@@ -421,6 +422,8 @@ If you use these proofs or toolkits, please cite this repository (also in [CITAT
   year      = {2026},
   month     = dec,
   version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25121127},
   url       = {https://github.com/metavert-io/hard-to-decide}
 }
 ```

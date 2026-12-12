@@ -4,6 +4,7 @@ type: software
 title: "Hard to Decide: machine-checked NP-completeness proofs for three graph problems from MathOverflow"
 version: 1.0.0
 date-released: 2026-12-12
+doi: 10.5281/zenodo.25121127
 license: MIT
 repository-code: "https://github.com/metavert-io/hard-to-decide"
 authors:
